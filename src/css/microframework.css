@@ -330,6 +330,7 @@ body{
     z-index: 1000;
   }
 }
+
 /* ========================================
    SENACFLIX
    Estilos personalizados do projeto
@@ -380,4 +381,122 @@ body {
 
 .bem-navbar__link:hover {
     color: #ffffff;
+}
+
+/* ========================================
+   HOME - SENACFLIX
+======================================== */
+
+.home {
+    width: 100%;
+}
+
+/* Banner principal */
+
+.hero {
+    position: relative;
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    padding: 4rem 6%;
+    background:
+        linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.95),
+            rgba(0, 0, 0, 0.35)
+        ),
+        url('../img/images.jpg');
+
+    background-size: cover;
+    background-position: center;
+}
+
+.hero__content {
+    position: relative;
+    z-index: 2;
+    max-width: 600px;
+}
+
+.hero__tag {
+    color: #f58220;
+    font-size: 0.9rem;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero__title {
+    font-size: 3.5rem;
+    margin: 1rem 0;
+    color: #ffffff;
+}
+
+.hero__description {
+    font-size: 1.2rem;
+    line-height: 1.5;
+    color: #e5e5e5;
+    margin-bottom: 2rem;
+}
+
+.hero__button {
+    background-color: #ffffff;
+    color: #141414;
+    border: none;
+    padding: 0.9rem 1.5rem;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.hero__button:hover {
+    background-color: #d6d6d6;
+}
+
+/* Catálogo */
+
+.catalogo {
+    padding: 2rem 6%;
+}
+
+.catalogo__title {
+    color: #ffffff;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.catalogo__grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1rem;
+}
+
+.filme-card {
+    background-color: #242424;
+    border-radius: 6px;
+    overflow: hidden;
+    color: #ffffff;
+    transition: transform 0.3s;
+}
+
+.filme-card:hover {
+    transform: scale(1.05);
+}
+
+.filme-card__poster {
+    width: 100%;
+    display: block;
+}
+
+.filme-card__info {
+    padding: 0.8rem;
+}
+
+.filme-card__info h3 {
+    font-size: 1rem;
+    margin-bottom: 0.4rem;
+}
+
+.filme-card__info p {
+    color: #cccccc;
+    font-size: 0.9rem;
 }
