@@ -1,11 +1,15 @@
-function sobre(app){
-    const sobre = `<h1> Esta é página Sobre </h1>
-    <p>Este site é um exemplo de SPA usando JavaScript puro</p>
-    `
-    app.innerHTML = sobre
+function sobre(app) {
+    app.innerHTML = `
+        <h1>Sobre o projeto</h1>
+        <p>
+            SENACFLIX é uma aplicação web acadêmica desenvolvida
+            com HTML, CSS e JavaScript.
+        </p>
+    `;
 }
+
 export default {
     url: '#sobre',
-    label: 'Sobre',
+    label: 'Sobre o projeto',
     pagina: sobre
 };

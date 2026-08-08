@@ -7,6 +7,6 @@ async function home(app) {
 
 export default {
     url:'#inicio',
-    label:'Inicial',
+    label:'Início',
     pagina: home
 };

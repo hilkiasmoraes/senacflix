@@ -330,3 +330,54 @@ body{
     z-index: 1000;
   }
 }
+/* ========================================
+   SENACFLIX
+   Estilos personalizados do projeto
+======================================== */
+
+body {
+    background-color: #141414;
+    color: #ffffff;
+    min-height: 100vh;
+}
+
+#app {
+    min-height: 100vh;
+}
+
+/* Navbar */
+
+.bem-navbar {
+    background-color: #141414;
+    border-bottom: none;
+    box-shadow: none;
+    padding: 1rem 4%;
+}
+
+.bem-navbar__brand {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-right: 2rem;
+}
+
+.senacflix-logo__senac {
+    color: #005594;
+}
+
+.senacflix-logo__flix {
+    color: #f58220;
+}
+
+.bem-navbar__menu {
+    margin-right: auto;
+}
+
+.bem-navbar__link {
+    color: #e5e5e5;
+    font-size: 0.95rem;
+}
+
+.bem-navbar__link:hover {
+    color: #ffffff;
+}
