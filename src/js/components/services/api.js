@@ -53,4 +53,59 @@ async function buscarEmAlta() {
     }
 }
 
-export { buscarFilmesPopulares, buscarSeriesPopulares, buscarEmAlta };
+async function buscarFilmesPorNome(termo) {
+    try {
+        const response = await fetch(
+            `https://api.themoviedb.org/3/search/movie?language=pt-BR&query=${encodeURIComponent(termo)}&page=1`,
+            options
+        );
+        if (!response.ok) {
+            throw new Error(`Erro HTTP: ${response.status}`);
+        }
+        const dados = await response.json();
+        return dados;
+    } catch (error) {
+        console.error('Erro ao buscar filmes por nome:', error);
+    }
+}
+
+async function buscarGenerosFilmes() {
+    try {
+        const response = await fetch(
+            'https://api.themoviedb.org/3/genre/movie/list?language=pt-BR',
+            options
+        );
+        if (!response.ok) {
+            throw new Error(`Erro HTTP: ${response.status}`);
+        }
+        const dados = await response.json();
+        return dados;
+    } catch (error) {
+        console.error('Erro ao buscar gêneros de filmes:', error);
+    }
+}
+
+async function buscarFilmesPorGenero(idGenero) {
+    try {
+        const response = await fetch(
+            `https://api.themoviedb.org/3/discover/movie?language=pt-BR&with_genres=${idGenero}&page=1`,
+            options
+        );
+        if (!response.ok) {
+            throw new Error(`Erro HTTP: ${response.status}`);
+        }
+        const dados = await response.json();
+        return dados;
+    } catch (error) {
+        console.error('Erro ao buscar filmes por gênero:', error);
+    }
+}
+
+export {
+    buscarFilmesPopulares,
+    buscarSeriesPopulares,
+    buscarEmAlta,
+    buscarFilmesPorNome,
+    buscarGenerosFilmes,
+    buscarFilmesPorGenero
+};
