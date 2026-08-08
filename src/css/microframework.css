@@ -399,14 +399,6 @@ body {
     display: flex;
     align-items: center;
     padding: 4rem 6%;
-    background:
-        linear-gradient(
-            to right,
-            rgba(0, 0, 0, 0.95),
-            rgba(0, 0, 0, 0.35)
-        ),
-        url('../img/images.jpg');
-
     background-size: cover;
     background-position: center;
 }
@@ -499,4 +491,10 @@ body {
 .filme-card__info p {
     color: #cccccc;
     font-size: 0.9rem;
+}
+
+.hero__rating {
+    margin-bottom: 1.5rem;
+    font-size: 1rem;
+    color: #ffffff;
 }

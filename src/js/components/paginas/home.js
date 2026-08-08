@@ -55,6 +55,19 @@ async function home(app) {
 
     const conteudosEmAlta = emAlta.results.slice(0, 5);
 
+    // DESTAQUE DO BANNER
+    const destaque = emAlta.results[0];
+
+    let tituloDestaque;
+
+    if (destaque.media_type === 'movie') {
+        tituloDestaque = destaque.title;
+    } else {
+        tituloDestaque = destaque.name;
+    }
+
+    const imagemDestaque = `https://image.tmdb.org/t/p/original${destaque.backdrop_path}`;
+
     const cardsEmAlta = conteudosEmAlta.map((conteudo) => {
 
         let titulo;
@@ -86,19 +99,32 @@ async function home(app) {
     app.innerHTML = `
         <section class="home">
 
-            <div class="hero">
+            <div
+                class="hero"
+                style="background-image:
+                    linear-gradient(
+                        to right,
+                        rgba(0, 0, 0, 0.95),
+                        rgba(0, 0, 0, 0.35)
+                    ),
+                    url('${imagemDestaque}');
+                "
+            >
                 <div class="hero__overlay"></div>
 
                 <div class="hero__content">
                     <span class="hero__tag">DESTAQUE SENACFLIX</span>
 
                     <h1 class="hero__title">
-                        Bem-vindo ao SENACFLIX
+                        ${tituloDestaque}
                     </h1>
 
                     <p class="hero__description">
-                        Descubra filmes e séries, consulte informações
-                        e encontre novos títulos para assistir.
+                        ${destaque.overview}
+                    </p>
+
+                    <p class="hero__rating">
+                        ⭐ ${destaque.vote_average.toFixed(1)}
                     </p>
 
                     <button class="hero__button">
