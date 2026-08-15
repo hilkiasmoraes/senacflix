@@ -14,12 +14,10 @@ async function buscarFilmesPopulares() {
             'https://api.themoviedb.org/3/movie/popular?language=pt-BR&page=1',
             options
         );
-
         const dados = await response.json();
-
         return dados;
     } catch (error) {
-        console.error('Erro ao buscar filmes:', error);
+        console.error('Erro ao buscar filmes populares:', error);
     }
 }
 
@@ -29,12 +27,10 @@ async function buscarSeriesPopulares() {
             'https://api.themoviedb.org/3/tv/popular?language=pt-BR&page=1',
             options
         );
-
         const dados = await response.json();
-
         return dados;
     } catch (error) {
-        console.error('Erro ao buscar séries:', error);
+        console.error('Erro ao buscar séries populares:', error);
     }
 }
 
@@ -44,9 +40,7 @@ async function buscarEmAlta() {
             'https://api.themoviedb.org/3/trending/all/week?language=pt-BR',
             options
         );
-
         const dados = await response.json();
-
         return dados;
     } catch (error) {
         console.error('Erro ao buscar conteúdos em alta:', error);
@@ -101,11 +95,96 @@ async function buscarFilmesPorGenero(idGenero) {
     }
 }
 
+async function buscarSeriesPorNome(termo) {
+    try {
+        const response = await fetch(
+            `https://api.themoviedb.org/3/search/tv?language=pt-BR&query=${encodeURIComponent(termo)}&page=1`,
+            options
+        );
+        if (!response.ok) {
+            throw new Error(`Erro HTTP: ${response.status}`);
+        }
+        const dados = await response.json();
+        return dados;
+    } catch (error) {
+        console.error('Erro ao buscar séries por nome:', error);
+    }
+}
+
+async function buscarGenerosSeries() {
+    try {
+        const response = await fetch(
+            'https://api.themoviedb.org/3/genre/tv/list?language=pt-BR',
+            options
+        );
+        if (!response.ok) {
+            throw new Error(`Erro HTTP: ${response.status}`);
+        }
+        const dados = await response.json();
+        return dados;
+    } catch (error) {
+        console.error('Erro ao buscar gêneros de séries:', error);
+    }
+}
+
+async function buscarSeriesPorGenero(idGenero) {
+    try {
+        const response = await fetch(
+            `https://api.themoviedb.org/3/discover/tv?language=pt-BR&with_genres=${idGenero}&page=1`,
+            options
+        );
+        if (!response.ok) {
+            throw new Error(`Erro HTTP: ${response.status}`);
+        }
+        const dados = await response.json();
+        return dados;
+    } catch (error) {
+        console.error('Erro ao buscar séries por gênero:', error);
+    }
+}
+
+async function buscarDetalhesFilme(idFilme) {
+    try {
+        const response = await fetch(
+            `https://api.themoviedb.org/3/movie/${idFilme}?language=pt-BR`,
+            options
+        );
+        if (!response.ok) {
+            throw new Error(`Erro HTTP: ${response.status}`);
+        }
+        const dados = await response.json();
+        return dados;
+    } catch (error) {
+        console.error('Erro ao buscar detalhes do filme:', error);
+    }
+}
+
+async function buscarDetalhesSerie(idSerie) {
+    try {
+        const response = await fetch(
+            `https://api.themoviedb.org/3/tv/${idSerie}?language=pt-BR`,
+            options
+        );
+        if (!response.ok) {
+            throw new Error(`Erro HTTP: ${response.status}`);
+        }
+        const dados = await response.json();
+        return dados;
+    } catch (error) {
+        console.error('Erro ao buscar detalhes da série:', error);
+    }
+}
+
 export {
     buscarFilmesPopulares,
     buscarSeriesPopulares,
     buscarEmAlta,
     buscarFilmesPorNome,
     buscarGenerosFilmes,
-    buscarFilmesPorGenero
+    buscarFilmesPorGenero,
+    buscarSeriesPorNome,
+    buscarGenerosSeries,
+    buscarSeriesPorGenero,
+    buscarDetalhesFilme,
+    buscarDetalhesSerie
 };

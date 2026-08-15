@@ -5,6 +5,8 @@ import {
     buscarFilmesPorGenero
 } from '../services/api.js';
 
+import { abrirModalDetalhes } from '../modal/modalDetalhes.js';
+
 function renderizarCardsFilmes(listaFilmes) {
     if (!listaFilmes || listaFilmes.length === 0) {
         return `
@@ -25,7 +27,7 @@ function renderizarCardsFilmes(listaFilmes) {
         const rating = filme.vote_average ? filme.vote_average.toFixed(1) : 'N/A';
 
         return `
-            <div class="filme-card bem-animate-fade-in">
+            <div class="filme-card bem-animate-fade-in" data-id="${filme.id}" data-type="movie" style="cursor: pointer;">
                 <img
                     src="${posterUrl}"
                     alt="${filme.title || 'Filme'}"
@@ -44,7 +46,7 @@ async function filmes(app) {
     // 1. Desenhar a interface base no DOM
     app.innerHTML = `
         <section class="catalogo">
-            <h1 class="catalogo__title" style="font-size: 2.2rem; margin-bottom: 0.5rem;">Busca e Filtro de Filmes</h1>
+            <h1 class="catalogo__title" style="font-size: 2.2rem; margin-bottom: 0.5rem;">Catálogo de Filmes</h1>
             <p style="color: #cccccc; margin-bottom: 2rem;">Explore o catálogo, pesquise por títulos ou filtre por gênero.</p>
 
             <form id="form-busca-filmes" class="bem-form" style="margin-bottom: 2rem; background: #242424; padding: 1.5rem; border-radius: 8px;">
@@ -102,7 +104,6 @@ async function filmes(app) {
             buscarGenerosFilmes()
         ]);
 
-        // Preencher o select de gêneros
         if (dadosGeneros && dadosGeneros.genres) {
             dadosGeneros.genres.forEach((genero) => {
                 const option = document.createElement('option');
@@ -112,7 +113,6 @@ async function filmes(app) {
             });
         }
 
-        // Exibir filmes populares iniciais
         if (dadosPopulares && dadosPopulares.results) {
             gridFilmes.innerHTML = renderizarCardsFilmes(dadosPopulares.results);
         } else {
@@ -131,7 +131,18 @@ async function filmes(app) {
         `;
     }
 
-    // 3. Registrar eventos de escuta (desenhar primeiro, escutar depois)
+    // Ouvinte para clique nos cards de filmes
+    gridFilmes.addEventListener('click', (event) => {
+        const card = event.target.closest('.filme-card');
+        if (card) {
+            const id = card.getAttribute('data-id');
+            if (id) {
+                abrirModalDetalhes(id, 'movie');
+            }
+        }
+    });
+
+    // 3. Registrar eventos de busca e filtro
     formBusca.addEventListener('submit', async (event) => {
         event.preventDefault();
         const termo = inputBusca.value.trim();

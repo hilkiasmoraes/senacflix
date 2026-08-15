@@ -1,6 +1,9 @@
 import navbar from "./components/navbar/navbar.js";
 import roteador from "./components/rotas/rotas.js";
+import inicializarChatbot from "./components/chatbot/chatbot.js";
+
 navbar(roteador);
+inicializarChatbot();
 const app = document.getElementById('app');
 //console.log(roteador)
 const mapaDeRotas = {}
